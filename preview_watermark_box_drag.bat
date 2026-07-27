@@ -2,9 +2,6 @@
 setlocal EnableExtensions
 cd /d "%~dp0"
 
-set "PYTHON_EXE=%~dp0.venv-cpu\Scripts\python.exe"
-if not exist "%PYTHON_EXE%" set "PYTHON_EXE=%~dp0.venv-gpu\Scripts\python.exe"
-
 if "%~1"=="" (
   echo Drag one video file onto this BAT file to preview the watermark box.
   echo Supported sizes: 1280x720 and 720x1280.
@@ -13,17 +10,6 @@ if "%~1"=="" (
   exit /b 1
 )
 
-if not exist "%PYTHON_EXE%" (
-  echo No local environment was found.
-  echo Run setup_cpu.bat or setup_gpu_nvidia.bat first.
-  echo.
-  pause
-  exit /b 1
-)
-
-set "PATH=%~dp0node_modules\ffmpeg-static;%~dp0node_modules\ffprobe-static\bin\win32\x64;%PATH%"
-set "PYTHONIOENCODING=utf-8"
-
-"%PYTHON_EXE%" dewatermark.py "%~1" --omni-box --preview
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "%~dp0process_watermark_drag.ps1" -Mode preview %*
 echo.
 pause
